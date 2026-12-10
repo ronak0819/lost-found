@@ -1,0 +1,49 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: light; }
+html { background: #EEF1F4; }
+body { @apply bg-paper text-ink font-sans antialiased; }
+
+::selection { background: #F5A524; color: #14213D; }
+
+:focus-visible { outline: 3px solid #2E5BFF; outline-offset: 2px; border-radius: 6px; }
+
+@layer components {
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-colors disabled:opacity-50 disabled:cursor-not-allowed; }
+  .btn-ink { @apply btn bg-ink text-paper hover:bg-ink-soft; }
+  .btn-lost { @apply btn bg-hivis text-ink hover:bg-hivis-deep hover:text-white; }
+  .btn-found { @apply btn bg-sea text-white hover:bg-sea-deep; }
+  .btn-ghost { @apply btn border border-ink/20 text-ink hover:border-ink hover:bg-white; }
+  .btn-danger { @apply btn border border-alarm/40 text-alarm hover:bg-alarm-wash; }
+  .field { @apply w-full rounded-xl border border-ink/15 bg-white px-3.5 py-2.5 text-[15px] text-ink placeholder:text-ink-mute/70 focus:border-cobalt focus:outline-none focus:ring-2 focus:ring-cobalt/20; }
+  .label { @apply mb-1.5 block text-sm font-semibold text-ink; }
+  .help { @apply mt-1 text-xs text-ink-mute; }
+  .panel { @apply rounded-2xl border border-ink/10 bg-paper-card; }
+  .chip { @apply inline-flex items-center gap-1 rounded-full border border-ink/15 bg-white px-2.5 py-0.5 text-xs font-medium text-ink-soft; }
+}
+
+/* Luggage-tag silhouette: clipped top corners + punched hole. */
+.tag {
+  position: relative;
+  clip-path: polygon(22px 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 0 100%, 0 22px);
+}
+.tag-hole {
+  position: absolute; top: 12px; left: 50%; width: 14px; height: 14px; margin-left: -7px;
+  border-radius: 999px; background: #EEF1F4; box-shadow: inset 0 1px 2px rgba(20,33,61,.35);
+}
+
+.thread-draw { stroke-dasharray: 900; stroke-dashoffset: 900; animation: draw 1.6s .4s cubic-bezier(.6,.1,.2,1) forwards; }
+.knot-pop { opacity: 0; transform: scale(.6); transform-origin: center; transform-box: fill-box; animation: pop .5s 1.8s cubic-bezier(.3,1.6,.5,1) forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes pop { to { opacity: 1; transform: scale(1); } }
+
+.pulse-dot { animation: pulse 1.2s ease-in-out infinite; }
+@keyframes pulse { 50% { opacity: .35; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .thread-draw { animation: none; stroke-dashoffset: 0; }
+  .knot-pop { animation: none; opacity: 1; transform: none; }
+  .pulse-dot { animation: none; }
+}
